@@ -1,5 +1,6 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../constants/app_colors.dart';
 
 class AppTheme {
@@ -29,6 +30,8 @@ class AppTheme {
         titleTextStyle: GoogleFonts.poppins(
           fontSize: 18,
           fontWeight: FontWeight.w600,
+          height: 27 / 18,
+          letterSpacing: 0,
           color: AppColors.textPrimary,
         ),
       ),
@@ -36,7 +39,10 @@ class AppTheme {
         style: ElevatedButton.styleFrom(
           backgroundColor: AppColors.primary,
           foregroundColor: AppColors.white,
+          fixedSize: const Size(double.infinity, 41),
           minimumSize: const Size(double.infinity, 41),
+          padding: EdgeInsets.zero,
+          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
@@ -44,6 +50,8 @@ class AppTheme {
           textStyle: GoogleFonts.poppins(
             fontSize: 14,
             fontWeight: FontWeight.w500,
+            height: 1.0,
+            letterSpacing: 0,
           ),
         ),
       ),

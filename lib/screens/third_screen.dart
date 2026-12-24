@@ -102,21 +102,11 @@ class _ThirdScreenState extends State<ThirdScreen> {
     return RefreshIndicator(
       color: AppColors.primary,
       onRefresh: provider.refreshUsers,
-      child: ListView.separated(
+      child: ListView.builder(
         controller: _scrollController,
         physics: const AlwaysScrollableScrollPhysics(),
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
         itemCount: itemCount,
-        separatorBuilder: (_, index) {
-          if (index >= provider.users.length - 1) {
-            return const SizedBox.shrink();
-          }
-          return const Divider(
-            height: 0.5,
-            thickness: 0.5,
-            color: AppColors.divider,
-          );
-        },
         itemBuilder: (context, index) {
           if (index >= provider.users.length) {
             return const Padding(

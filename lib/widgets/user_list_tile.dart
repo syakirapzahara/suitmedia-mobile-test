@@ -17,14 +17,25 @@ class UserListTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+      child: Container(
+        constraints: const BoxConstraints(minHeight: 80),
+        decoration: const BoxDecoration(
+          color: AppColors.white,
+          border: Border(
+            bottom: BorderSide(
+              color: AppColors.divider,
+              width: 0.5,
+            ),
+          ),
+        ),
+        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 15),
         child: Row(
           children: [
             _UserAvatar(avatarUrl: user.avatar),
             const SizedBox(width: 20),
             Expanded(
               child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
@@ -34,6 +45,8 @@ class UserListTile extends StatelessWidget {
                     style: const TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w500,
+                      height: 1.5,
+                      letterSpacing: 0,
                       color: AppColors.textPrimary,
                     ),
                   ),
@@ -45,6 +58,8 @@ class UserListTile extends StatelessWidget {
                     style: const TextStyle(
                       fontSize: 10,
                       fontWeight: FontWeight.w500,
+                      height: 1.5,
+                      letterSpacing: 0,
                       color: AppColors.textSecondary,
                     ),
                   ),

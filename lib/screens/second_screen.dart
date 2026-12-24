@@ -36,6 +36,7 @@ class SecondScreen extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w400,
+                  letterSpacing: 0,
                   color: AppColors.textPrimary,
                 ),
               ),
@@ -45,6 +46,7 @@ class SecondScreen extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.w600,
+                  letterSpacing: 0,
                   color: AppColors.textPrimary,
                 ),
               ),
@@ -58,6 +60,8 @@ class SecondScreen extends StatelessWidget {
                       style: const TextStyle(
                         fontSize: 24,
                         fontWeight: FontWeight.w600,
+                        height: 36 / 24,
+                        letterSpacing: 0,
                         color: AppColors.textPrimary,
                       ),
                     ),

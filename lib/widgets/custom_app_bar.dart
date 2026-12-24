@@ -27,7 +27,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
         icon: const Icon(
           Icons.arrow_back_ios_new_rounded,
           color: AppColors.backIcon,
-          size: 20,
+          size: 18,
         ),
         tooltip: 'Back',
       ),

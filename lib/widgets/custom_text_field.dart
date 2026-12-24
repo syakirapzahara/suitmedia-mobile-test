@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../core/constants/app_colors.dart';
 
 class CustomTextField extends StatelessWidget {
@@ -18,14 +19,17 @@ class CustomTextField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 44,
+      height: 40,
       child: TextField(
         controller: controller,
         textInputAction: textInputAction,
+        textAlignVertical: TextAlignVertical.center,
         onSubmitted: onSubmitted,
         style: const TextStyle(
           fontSize: 16,
           fontWeight: FontWeight.w500,
+          height: 1.0,
+          letterSpacing: 0,
           color: AppColors.textPrimary,
         ),
         decoration: InputDecoration(
@@ -33,12 +37,14 @@ class CustomTextField extends StatelessWidget {
           hintStyle: const TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.w500,
+            height: 1.0,
+            letterSpacing: 0,
             color: AppColors.hintText,
           ),
           filled: true,
           fillColor: AppColors.white,
           isDense: true,
-          contentPadding: const EdgeInsets.fromLTRB(20, 12, 16, 12),
+          contentPadding: const EdgeInsets.fromLTRB(20, 10, 16, 10),
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),
             borderSide: const BorderSide(
