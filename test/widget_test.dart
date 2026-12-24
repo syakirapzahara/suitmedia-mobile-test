@@ -1,30 +1,51 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter_test/flutter_test.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
-
 import 'package:suitmedia_mobile_test/main.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  setUpAll(() {
+    GoogleFonts.config.allowRuntimeFetching = false;
+  });
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+  testWidgets('FirstScreen shows inputs, buttons, and palindrome dialog', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const SuitmediaApp());
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    expect(find.byType(TextField), findsNWidgets(2));
+    expect(find.text('CHECK'), findsOneWidget);
+    expect(find.text('NEXT'), findsOneWidget);
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    await tester.enterText(find.byType(TextField).at(1), 'kasur rusak');
+    await tester.tap(find.text('CHECK'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('isPalindrome'), findsOneWidget);
+
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byType(TextField).at(1), 'suitmedia');
+    await tester.tap(find.text('CHECK'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('not palindrome'), findsOneWidget);
+  });
+
+  testWidgets('Next button navigates to SecondScreen with entered name', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const SuitmediaApp());
+
+    await tester.enterText(find.byType(TextField).at(0), 'John Doe');
+    await tester.tap(find.text('NEXT'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Second Screen'), findsOneWidget);
+    expect(find.text('Welcome'), findsOneWidget);
+    expect(find.text('John Doe'), findsOneWidget);
+    expect(find.text('Selected User Name'), findsOneWidget);
+    expect(find.text('Choose a User'), findsOneWidget);
   });
 }
